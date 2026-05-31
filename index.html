@@ -1,0 +1,1163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>&#20845;&#19968;&#24555;&#20048;</title>
+  <style>
+    *{box-sizing:border-box}
+    body{
+      margin:0;min-height:100vh;display:grid;place-items:center;
+      font-family:"Microsoft YaHei",Arial,sans-serif;color:#24162f;
+      background:radial-gradient(circle at 15% 20%,#ff9abb88,transparent 28%),
+      radial-gradient(circle at 85% 18%,#91e6d088,transparent 25%),
+      linear-gradient(135deg,#2a193d,#875d82 48%,#ffe0bd);
+    }
+    .page{
+      position:relative;width:min(1180px,94vw);aspect-ratio:16/9;overflow:hidden;
+      border-radius:30px;background:linear-gradient(105deg,#fff7e8 0 58%,#ffd7e6 58% 100%);
+      box-shadow:0 32px 90px #1b0f274d;
+    }
+    .page:before{
+      content:"";position:absolute;inset:0;
+      background-image:linear-gradient(#3b214c12 1px,transparent 1px),
+      linear-gradient(90deg,#3b214c12 1px,transparent 1px);
+      background-size:44px 44px;opacity:.55;
+    }
+    .top{
+      position:absolute;left:42px;right:42px;top:30px;display:flex;
+      align-items:center;justify-content:space-between;z-index:2;
+    }
+    .logo{display:flex;align-items:center;gap:12px;font-weight:900;color:#3b214c}
+    .mark{
+      width:38px;height:38px;border-radius:13px;
+      background:radial-gradient(circle at 68% 25%,#fff8db 0 10%,transparent 11%),
+      conic-gradient(from 210deg,#ff6f9e,#3b214c,#86dfc5,#ff6f9e);
+      box-shadow:0 12px 24px #ff6f9e3d;
+    }
+    .nav{display:flex;gap:8px;padding:6px;border-radius:999px;background:#ffffff80;border:1px solid #fff}
+    .nav span{padding:8px 13px;border-radius:999px;font-size:13px;font-weight:800;color:#5f4a68}
+    .nav span:first-child{background:#3b214c;color:#fff7e8}
+    .hero{position:absolute;left:68px;top:110px;width:520px;z-index:4}
+    .tag{
+      display:inline-block;padding:9px 14px;border-radius:999px;background:#ffffffb8;
+      border:1px solid #3b214c1f;color:#3b214c;font-size:13px;font-weight:900;
+    }
+    h1{margin:18px 0 10px;font-size:58px;line-height:1.08;letter-spacing:0}
+    h1 strong{display:block;color:#ff6f9e}
+    p{margin:0;color:#51415d;font-size:17px;line-height:1.65;font-weight:700}
+    .buttons{margin-top:18px;display:flex;gap:14px;align-items:center}
+    button{
+      height:54px;border:0;border-radius:999px;padding:0 24px;font-size:16px;
+      font-weight:900;font-family:inherit;cursor:pointer;
+    }
+    .primary{background:linear-gradient(135deg,#3b214c,#794269,#ff6f9e);color:#fff7e8;box-shadow:0 18px 34px #59315642}
+    .secondary{background:#ffffffaa;color:#3b214c;border:1px solid #3b214c1f}
+    .stage{position:absolute;right:56px;top:120px;width:470px;height:390px;z-index:2}
+    .phone{
+      position:absolute;right:125px;top:15px;width:218px;height:360px;border-radius:32px;
+      background:linear-gradient(#fffdf8,#ffe7ef);border:7px solid #3b214c;
+      box-shadow:0 30px 50px #3b214c2e;overflow:hidden;
+    }
+    .phone:before{content:"";position:absolute;left:50%;top:12px;width:64px;height:7px;border-radius:99px;background:#3b214c33;transform:translateX(-50%)}
+    .screen{
+      position:absolute;inset:36px 16px 18px;border-radius:24px;padding:20px 16px;
+      background:radial-gradient(circle at 72% 24%,#ffe183aa,transparent 23%),linear-gradient(#fff7e8,#ffd6e5);
+    }
+    .mini{display:inline-block;padding:6px 9px;border-radius:99px;background:#3b214c;color:#fff7e8;font-size:10px;font-weight:900}
+    .mini-title{margin-top:18px;color:#3b214c;font-size:30px;line-height:1.08;font-weight:900}
+    .gacha{
+      position:absolute;left:40px;bottom:35px;width:112px;height:148px;border-radius:54px 54px 24px 24px;
+      background:radial-gradient(circle at 50% 32%,#ffffffbb 0 22%,transparent 23%),linear-gradient(#9fd9ff,#86dfc5);
+      border:4px solid #ffffffc8;box-shadow:0 18px 36px #3b214c26;
+    }
+    .gacha:before{content:"";position:absolute;left:20px;right:20px;bottom:23px;height:34px;border-radius:14px;background:#3b214c}
+    .gacha:after{content:"";position:absolute;left:43px;bottom:31px;width:25px;height:25px;border-radius:50%;background:#ffe183}
+    .card{
+      position:absolute;left:5px;top:130px;width:160px;padding:16px;border-radius:20px;
+      background:#ffffffaa;border:1px solid #fff;box-shadow:0 18px 34px #3b214c1f;transform:rotate(-5deg);
+    }
+    .card b{display:block;color:#3b214c;margin-bottom:7px}
+    .card span{font-size:12px;line-height:1.5;color:#6a5870;font-weight:800}
+    .photo{
+      position:absolute;right:8px;bottom:8px;width:150px;height:174px;padding:10px;border-radius:18px;
+      background:#fffdf8;transform:rotate(7deg);box-shadow:0 20px 38px #3b214c29;
+      cursor:pointer;transition:transform .25s,box-shadow .25s;
+    }
+    .photo:hover{transform:rotate(5deg) translateY(-4px);box-shadow:0 24px 44px #3b214c3d}
+    .photo div{height:116px;border-radius:13px;background:linear-gradient(135deg,#ff6f9e,#ffe183 56%,#86dfc5)}
+    .photo span{display:block;margin-top:11px;text-align:center;color:#3b214c;font-size:12px;font-weight:900}
+    .pill{position:absolute;width:62px;height:38px;border-radius:999px;background:linear-gradient(90deg,#ff6f9e 0 50%,#fff7e8 51%);border:2px solid #fff}
+    .p1{right:18px;top:80px;transform:rotate(-16deg)}.p2{left:15px;top:44px;transform:rotate(18deg);background:linear-gradient(90deg,#86dfc5 0 50%,#fff7e8 51%)}
+    .features{
+      position:absolute;left:68px;right:68px;bottom:28px;display:grid;grid-template-columns:repeat(4,1fr);
+      gap:14px;z-index:3;
+    }
+    .feature{min-height:90px;padding:14px 16px;border-radius:20px;background:#ffffff99;border:1px solid #fff;box-shadow:0 16px 36px #3b214c1a}
+    .num{width:30px;height:30px;margin-bottom:10px;border-radius:10px;display:grid;place-items:center;background:#ffd6e5;color:#3b214c;font-weight:900;font-size:13px}
+    .feature b{display:block;margin-bottom:6px;color:#3b214c;font-size:14px}
+    .feature p{font-size:11px;line-height:1.5;color:#6a5870}
+    @media(max-width:1100px){
+      .hero{left:46px;top:94px;width:440px}
+      h1{font-size:46px;margin:14px 0 8px}
+      .hero p{font-size:15px}
+      .buttons{margin-top:14px}
+      button{height:46px;padding:0 20px;font-size:15px}
+      .stage{right:26px;top:110px;width:400px;height:340px;transform:scale(.88);transform-origin:right top}
+      .features{left:46px;right:46px;bottom:20px}
+      .feature{min-height:78px;padding:12px 14px}
+    }
+    /* ===== 扭蛋弹窗 ===== */
+    .gacha-overlay{
+      position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;
+      background:#1b0f27cc;opacity:0;pointer-events:none;transition:opacity .35s;
+    }
+    .gacha-overlay.active{opacity:1;pointer-events:auto}
+    .gacha-modal{
+      position:relative;width:400px;padding:0;border-radius:30px;
+      background:linear-gradient(155deg,#fff7e8,#ffe0ef);
+      box-shadow:0 40px 90px #1b0f2759;text-align:center;overflow:hidden;
+      transform:translateY(40px) scale(.9);transition:transform .4s cubic-bezier(.34,1.56,.64,1);
+    }
+    .gacha-overlay.active .gacha-modal{transform:translateY(0) scale(1)}
+    /* 扭蛋机 */
+    .gacha-machine{
+      position:relative;width:180px;height:180px;margin:40px auto 0;
+      border-radius:50%;background:radial-gradient(circle at 42% 35%,#ffffffcc 0 14%,transparent 14%),
+        conic-gradient(from 200deg,#ff6f9e,#86dfc5,#ff6f9e,#ffe183,#86dfc5,#ff6f9e);
+      box-shadow:0 0 0 8px #3b214c,0 18px 40px #3b214c33;
+      transition:transform .1s;
+    }
+    .gacha-machine.shaking{animation:gachaShake .15s infinite}
+    .gacha-machine.opening{animation:gachaBurst .5s forwards}
+    @keyframes gachaShake{
+      0%,100%{transform:rotate(0)}
+      25%{transform:rotate(-12deg)}
+      75%{transform:rotate(12deg)}
+    }
+    @keyframes gachaBurst{
+      0%{transform:scale(1);opacity:1}
+      50%{transform:scale(1.2);opacity:.6}
+      100%{transform:scale(0);opacity:0}
+    }
+    /* 胶囊出口 */
+    .capsule-slot{
+      position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+      width:56px;height:28px;border-radius:0 0 28px 28px;background:#3b214c;
+    }
+    /* 奖励卡片 */
+    .reward-card{
+      margin:24px 32px 36px;padding:28px 24px;border-radius:22px;
+      background:linear-gradient(135deg,#fffdf8,#fff0f6);
+      border:3px dashed #ff6f9e55;position:relative;opacity:0;
+      transform:translateY(20px);transition:all .5s .35s;
+    }
+    .reward-card.revealed{opacity:1;transform:translateY(0)}
+    .reward-amount{
+      display:none;align-items:center;justify-content:center;gap:6px;padding:10px 22px;border-radius:999px;
+      background:linear-gradient(135deg,#ff4444,#cc0000);color:#ffe183;font-size:22px;
+      font-weight:900;box-shadow:0 10px 26px #ff444455;
+      animation:rewardBounce .6s .5s both;white-space:nowrap;
+      width:fit-content;margin:0 auto 6px;
+    }
+    .reward-amount.show{display:flex}
+    .reward-amount .r-icon{font-size:30px}
+    .reward-amount .r-num{font-size:24px}
+    .reward-amount .r-label{font-size:12px;opacity:.85}
+    .reward-emoji{font-size:56px;margin-bottom:12px;animation:rewardBounce .6s .5s both}
+    @keyframes rewardBounce{
+      0%{transform:scale(0);opacity:0}
+      60%{transform:scale(1.25)}
+      100%{transform:scale(1);opacity:1}
+    }
+    .reward-name{font-size:28px;font-weight:900;color:#3b214c;margin-bottom:8px}
+    .reward-desc{font-size:15px;color:#6a5870;font-weight:700;line-height:1.6}
+    .reward-sparkle{
+      position:absolute;width:8px;height:8px;border-radius:50%;background:#ffe183;
+      box-shadow:0 0 10px #ffe183;animation:sparkleFloat 2s infinite;
+    }
+    @keyframes sparkleFloat{
+      0%,100%{opacity:0;transform:translateY(0)}
+      50%{opacity:1;transform:translateY(-14px)}
+    }
+    /* 关闭与重抽 */
+    .gacha-actions{display:flex;gap:12px;justify-content:center;padding:0 32px 36px}
+    .gacha-actions button{height:48px;border-radius:999px;border:0;padding:0 28px;font-size:15px;font-weight:900;font-family:inherit;cursor:pointer}
+    .btn-redraw{background:#3b214c;color:#fff7e8}
+    .btn-close-gacha{background:#fff;color:#3b214c;border:1px solid #3b214c22!important}
+    /* 粒子 */
+    .particle{
+      position:fixed;pointer-events:none;z-index:1001;font-size:24px;
+      animation:particleFly .7s forwards;
+    }
+    @keyframes particleFly{
+      0%{opacity:1;transform:translate(0,0) scale(1)}
+      100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(0)}
+    }
+    /* feature卡片悬停提示 */
+    .feature{cursor:pointer;transition:transform .2s,box-shadow .2s}
+    .feature:hover{transform:translateY(-3px);box-shadow:0 20px 40px #3b214c24}
+    /* ===== 记忆胶片弹窗 ===== */
+    .film-overlay{
+      position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;
+      background:#1b0f27e6;opacity:0;pointer-events:none;transition:opacity .4s;
+    }
+    .film-overlay.active{opacity:1;pointer-events:auto}
+    .film-container{
+      width:min(960px,92vw);background:linear-gradient(180deg,#1a0e24,#2d1740 12%,#1a0e24 24%,#2d1740 36%,#1a0e24 48%,#2d1740 60%,#1a0e24 72%,#2d1740 84%,#1a0e24);
+      border-radius:24px;padding:24px 0 28px;box-shadow:0 40px 100px #00000055;position:relative;
+      transform:translateY(30px);transition:transform .45s cubic-bezier(.34,1.56,.64,1);
+    }
+    .film-overlay.active .film-container{transform:translateY(0)}
+    /* 胶卷齿孔 */
+    .film-sprockets{
+      position:absolute;left:0;right:0;display:flex;justify-content:space-between;padding:0 10px;
+      pointer-events:none;z-index:1;
+    }
+    .film-sprockets.top{top:8px}
+    .film-sprockets.bottom{bottom:8px}
+    .film-sprockets span{
+      width:8px;height:10px;border-radius:2px;background:#1b0f27;flex-shrink:0;
+    }
+    .film-sprockets span:nth-child(odd){opacity:.8}
+    .film-sprockets span:nth-child(even){opacity:.4}
+    /* 标题 */
+    .film-title-area{text-align:center;margin-bottom:18px;position:relative;z-index:2}
+    .film-title-area h2{display:inline-block;margin:0;padding:8px 28px;border-radius:999px;background:#ffffff12;color:#ffe0bd;font-size:20px;font-weight:900;border:1px solid #ffffff1c}
+    /* 胶片展示区 - 单张 */
+    .film-stage{
+      display:flex;align-items:center;justify-content:center;gap:10px;
+      position:relative;z-index:2;padding:0 8px;
+    }
+    .film-nav-btn{
+      width:52px;height:52px;min-width:52px;border-radius:50%;
+      border:1px solid #ffffff2c;background:#ffffff0d;color:#ffe0bd;
+      font-size:22px;cursor:pointer;transition:all .2s;
+      display:grid;place-items:center;
+    }
+    .film-nav-btn:hover{background:#ffffff1e;transform:scale(1.08)}
+    .film-nav-btn:active{transform:scale(.94)}
+    /* 照片帧 - 3x */
+    .film-frame{
+      width:400px;height:560px;perspective:900px;cursor:pointer;
+      transition:opacity .35s;flex-shrink:0;
+    }
+    .film-frame.fading{opacity:0}
+    .film-frame:hover .film-front{box-shadow:0 24px 48px #00000044}
+    .film-frame.flipped .film-inner{transform:rotateY(180deg)}
+    .film-inner{
+      position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.4,0,.2,1);
+      transform-style:preserve-3d;
+    }
+    .film-front,.film-back{
+      position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;overflow:hidden;
+      border:4px solid #fffdf8;
+    }
+    /* 正面 - 大照片 */
+    .film-front{
+      display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+      box-shadow:0 18px 40px #00000033;
+    }
+    .film-front .photo-bg{
+      position:absolute;inset:0;border-radius:16px;
+    }
+    .film-front .photo-icon{
+      position:relative;z-index:1;font-size:72px;margin-bottom:12px;
+      filter:drop-shadow(0 4px 8px #00000033);
+    }
+    .film-front .photo-date{
+      position:relative;z-index:1;padding:10px 22px;border-radius:999px;
+      background:#00000066;color:#fff;font-size:20px;font-weight:900;
+      margin-bottom:40px;backdrop-filter:blur(8px);
+      border:2px solid #ffffff44;letter-spacing:2px;
+    }
+    /* 背面 - 回忆文字 */
+    .film-back{
+      background:linear-gradient(160deg,#fffdf8,#fff0f6);transform:rotateY(180deg);
+      display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+      padding:32px 28px;text-align:center;box-shadow:0 18px 40px #00000033;
+      overflow-y:auto;
+    }
+    .film-back .memory-emoji{font-size:44px;margin-bottom:8px}
+    .film-back .memory-title{font-size:22px;font-weight:900;color:#3b214c;margin-bottom:4px}
+    .film-back .memory-date-back{
+      font-size:15px;color:#ff6f9e;font-weight:900;margin-bottom:16px;
+      padding:4px 16px;border-radius:999px;background:#ff6f9e15;
+    }
+    .film-back .memory-text{
+      font-size:15px;line-height:1.9;color:#51415d;font-weight:700;margin-bottom:6px;
+    }
+    .film-back .memory-text-en{
+      font-size:13px;line-height:1.7;color:#b897a6;font-weight:600;font-style:italic;
+    }
+    .film-back .memory-divider{
+      width:40px;height:3px;border-radius:9px;background:#ff6f9e44;margin:8px 0;
+    }
+    /* 指示点 */
+    .film-dots{
+      display:flex;justify-content:center;gap:8px;margin-top:14px;position:relative;z-index:2;
+    }
+    .film-dots span{
+      width:8px;height:8px;border-radius:50%;background:#ffffff2c;transition:all .25s;
+    }
+    .film-dots span.active{background:#ffe183;box-shadow:0 0 10px #ffe18388;width:24px;border-radius:9px;}
+    .btn-close-film{
+      display:block;margin:12px auto 0;padding:10px 28px;border-radius:999px;
+      background:transparent;border:1px solid #ffffff2c;color:#ffe0bd;font-size:14px;
+      font-weight:900;font-family:inherit;cursor:pointer;transition:background .2s;position:relative;z-index:2;
+    }
+    .btn-close-film:hover{background:#ffffff10}
+    /* ===== 心愿清单弹窗 ===== */
+    .wish-overlay{
+      position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;
+      background:#1b0f27d9;opacity:0;pointer-events:none;transition:opacity .35s;
+    }
+    .wish-overlay.active{opacity:1;pointer-events:auto}
+    .wish-modal{
+      width:420px;max-width:90vw;max-height:85vh;overflow-y:auto;border-radius:26px;
+      background:linear-gradient(160deg,#fffdf8,#fff0f6);
+      box-shadow:0 36px 80px #1b0f274d;padding:30px 28px 24px;
+      transform:translateY(30px);transition:transform .4s cubic-bezier(.34,1.56,.64,1);
+    }
+    .wish-overlay.active .wish-modal{transform:translateY(0)}
+    .wish-title{
+      text-align:center;font-size:24px;font-weight:900;color:#3b214c;margin-bottom:6px;
+    }
+    .wish-subtitle{
+      text-align:center;font-size:13px;color:#b897a6;font-weight:700;margin-bottom:20px;
+    }
+    /* 进度条 */
+    .wish-progress-wrap{
+      display:flex;align-items:center;gap:10px;margin-bottom:20px;
+    }
+    .wish-progress-bar{
+      flex:1;height:8px;border-radius:9px;background:#ffd7e6;overflow:hidden;
+    }
+    .wish-progress-fill{
+      height:100%;border-radius:9px;background:linear-gradient(90deg,#ff6f9e,#794269);
+      transition:width .35s cubic-bezier(.4,0,.2,1);
+    }
+    .wish-progress-num{
+      font-size:14px;font-weight:900;color:#3b214c;white-space:nowrap;min-width:48px;text-align:right;
+    }
+    /* 清单项 */
+    .wish-item{
+      display:flex;align-items:center;gap:12px;padding:12px 16px;margin-bottom:8px;
+      border-radius:16px;background:#fff;border:2px solid #ffd7e644;cursor:pointer;
+      transition:all .25s;user-select:none;
+    }
+    .wish-item:hover{border-color:#ff6f9e55;transform:translateX(3px)}
+    .wish-item.checked{background:#fff5f8;border-color:#ff6f9e88}
+    .wish-item.checked .wish-text{text-decoration:line-through;text-decoration-color:#ff6f9e88;color:#b897a6}
+    /* 自定义勾选圈 */
+    .wish-check{
+      width:26px;height:26px;min-width:26px;border-radius:50%;border:2.5px solid #d4c0d4;
+      display:grid;place-items:center;transition:all .3s;font-size:14px;color:transparent;
+    }
+    .wish-item.checked .wish-check{
+      background:#ff6f9e;border-color:#ff6f9e;color:#fff;box-shadow:0 4px 12px #ff6f9e44;
+    }
+    .wish-icon{font-size:22px;min-width:28px;text-align:center}
+    .wish-text{font-size:16px;font-weight:800;color:#3b214c;transition:color .25s}
+    /* 按钮 */
+    .wish-actions{
+      display:flex;gap:10px;margin-top:20px;justify-content:center;
+    }
+    .wish-actions button{
+      height:46px;border-radius:999px;border:0;padding:0 26px;font-size:15px;
+      font-weight:900;font-family:inherit;cursor:pointer;transition:all .2s;
+    }
+    .btn-confirm-wish{
+      background:linear-gradient(135deg,#3b214c,#794269,#ff6f9e);color:#fff7e8;
+      box-shadow:0 10px 24px #59315633;
+    }
+    .btn-confirm-wish:hover{transform:translateY(-2px);box-shadow:0 14px 30px #5931564d}
+    .btn-close-wish{background:#fff;color:#3b214c;border:1px solid #3b214c1f!important}
+    .btn-close-wish:hover{background:#fff5f8}
+    /* 完成提示 */
+    .wish-done-msg{
+      text-align:center;margin-top:12px;font-size:14px;font-weight:800;color:#ff6f9e;
+      opacity:0;transform:translateY(8px);transition:all .4s;
+    }
+    .wish-done-msg.show{opacity:1;transform:translateY(0)}
+    /* ===== 晚安信箱弹窗 ===== */
+    .mail-overlay{
+      position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;
+      background:#1b0f27e6;opacity:0;pointer-events:none;transition:opacity .4s;
+    }
+    .mail-overlay.active{opacity:1;pointer-events:auto}
+    .mail-modal{
+      width:480px;max-width:90vw;max-height:88vh;overflow-y:auto;border-radius:24px;
+      background:linear-gradient(170deg,#fff7e8,#fef0f5);position:relative;
+      box-shadow:0 36px 80px #1b0f274d;padding:0;
+      transform:translateY(30px);transition:transform .45s cubic-bezier(.34,1.56,.64,1);
+    }
+    .mail-overlay.active .mail-modal{transform:translateY(0)}
+    /* 信封 */
+    .mail-envelope{
+      padding:40px 32px 32px;text-align:center;display:flex;flex-direction:column;align-items:center;
+      transition:opacity .4s,transform .4s;
+    }
+    .mail-envelope.hidden{display:none}
+    .mail-seal{
+      width:80px;height:80px;border-radius:50%;
+      background:radial-gradient(circle at 40% 35%,#fff8db,transparent 20%),
+        conic-gradient(from 200deg,#ff6f9e,#3b214c,#86dfc5,#ff6f9e);
+      display:grid;place-items:center;font-size:36px;margin-bottom:20px;
+      box-shadow:0 12px 30px #3b214c33;animation:sealPulse 2s infinite;
+    }
+    @keyframes sealPulse{
+      0%,100%{box-shadow:0 12px 30px #3b214c33}
+      50%{box-shadow:0 18px 40px #ff6f9e44}
+    }
+    .mail-status{
+      font-size:18px;font-weight:900;color:#3b214c;margin-bottom:6px;
+    }
+    .mail-status.unlocked{color:#ff6f9e}
+    .mail-hint{font-size:13px;color:#b897a6;font-weight:700;margin-bottom:18px}
+    /* 倒计时 */
+    .countdown{
+      display:flex;gap:8px;justify-content:center;align-items:center;
+      margin-bottom:20px;
+    }
+    .countdown span{
+      width:56px;height:62px;border-radius:14px;display:grid;place-items:center;
+      background:#3b214c;color:#ffe0bd;font-size:26px;font-weight:900;
+      box-shadow:0 8px 20px #3b214c2e;
+    }
+    .countdown b{font-size:20px;color:#3b214c;margin:0 2px}
+    .countdown-label{font-size:11px;color:#b897a6;font-weight:800}
+    /* 信件内容 */
+    .mail-letter{
+      padding:32px 30px 28px;display:none;opacity:0;transform:translateY(16px);
+      transition:opacity .5s .2s,transform .5s .2s;
+    }
+    .mail-letter.revealed{display:block;opacity:1;transform:translateY(0)}
+    .mail-letter-header{
+      text-align:center;margin-bottom:20px;padding-bottom:16px;
+      border-bottom:1.5px dashed #ff6f9e44;
+    }
+    .mail-letter-header .to{
+      font-size:13px;color:#b897a6;font-weight:800;margin-bottom:6px;
+    }
+    .mail-letter-header .greeting{
+      font-size:22px;font-weight:900;color:#3b214c;
+    }
+    .mail-letter-body{
+      font-size:15px;line-height:2;color:#51415d;font-weight:700;text-align:justify;
+      padding:0 4px;
+    }
+    .mail-letter-body .highlight{color:#ff6f9e;font-weight:900}
+    .mail-letter-sign{
+      text-align:right;margin-top:24px;font-size:15px;font-weight:900;color:#3b214c;
+    }
+    .mail-letter-sign em{display:block;font-size:12px;color:#b897a6;font-weight:700;margin-top:4px}
+    .mail-actions{
+      display:flex;gap:10px;justify-content:center;padding:0 30px 28px;
+    }
+    .mail-actions button{
+      height:44px;border-radius:999px;border:0;padding:0 24px;font-size:14px;
+      font-weight:900;font-family:inherit;cursor:pointer;transition:all .2s;
+    }
+    .btn-preview{background:linear-gradient(135deg,#3b214c,#794269);color:#ffe0bd}
+    .btn-preview:hover{transform:translateY(-2px)}
+    .btn-close-mail{background:#fff;color:#3b214c;border:1px solid #3b214c1f!important}
+    /* ===== 隐藏彩蛋 ===== */
+    .egg-toast{
+      position:fixed;z-index:10000;pointer-events:none;
+      font-size:20px;font-weight:900;color:#fff7e8;
+      text-shadow:0 0 20px #ff6f9e,0 2px 8px #3b214c66;
+      white-space:nowrap;opacity:0;
+      animation:eggFloat 2.8s cubic-bezier(.22,.61,.36,1) forwards;
+    }
+    @keyframes eggFloat{
+      0%{opacity:0;transform:translateY(0) scale(.6) rotate(-8deg)}
+      15%{opacity:1;transform:translateY(-12px) scale(1.08) rotate(2deg)}
+      30%{transform:translateY(-28px) scale(1) rotate(0deg)}
+      80%{opacity:1;transform:translateY(-80px) scale(.95) rotate(1deg)}
+      100%{opacity:0;transform:translateY(-130px) scale(.7) rotate(4deg)}
+    }
+    .egg-spark{
+      position:fixed;z-index:9999;pointer-events:none;
+      width:6px;height:6px;border-radius:50%;
+      animation:eggSparkBurst .9s ease-out forwards;
+    }
+    @keyframes eggSparkBurst{
+      0%{opacity:1;transform:translate(0,0) scale(1)}
+      100%{opacity:0;transform:translate(var(--sx),var(--sy)) scale(0)}
+    }
+    @media(max-width:820px){
+      body{padding:16px}.page{width:100%;min-height:940px;aspect-ratio:auto}.nav{display:none}
+      .top{left:24px;right:24px}.hero{left:26px;right:26px;top:96px;width:auto}
+      h1{font-size:48px}.hero p{font-size:18px}.stage{left:10px;right:10px;top:390px;width:auto;transform:scale(.84);transform-origin:center top}
+      .features{left:22px;right:22px;bottom:24px;grid-template-columns:repeat(2,1fr)}
+      .gacha-modal{width:88vw}
+      .film-frame{width:280px;height:420px}
+      .film-nav-btn{width:40px;height:40px;min-width:40px;font-size:16px}
+      .film-stage{gap:4px;padding:0 2px}
+      .wish-modal{padding:24px 20px 20px}
+      .wish-item{padding:10px 14px}
+      .mail-modal{max-width:94vw}
+      .mail-envelope{padding:28px 20px 24px}
+      .mail-letter{padding:24px 20px 22px}
+      .countdown span{width:48px;height:54px;font-size:22px}
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="top">
+      <div class="logo"><span class="mark"></span><span>Little Holiday Lab</span></div>
+      <div class="nav"><span>&#20170;&#26085;&#24778;&#21916;</span><span>&#35760;&#24518;&#33014;&#29255;</span><span>&#24515;&#24895;&#28165;&#21333;</span><span>&#26202;&#23433;&#20449;&#31665;</span></div>
+    </header>
+    <section class="hero">
+      <div class="tag">For my grown-up little girl · 06.01</div>
+      <h1>&#25226;&#20170;&#22825;&#65292;<strong>&#36824;&#32473;&#20320;&#30340;</strong><strong>&#23401;&#23376;&#27668;</strong></h1>
+      <p>&#20845;&#19968;&#24555;&#20048;&#65292;&#25105;&#30340;&#23567;&#26379;&#21451;&#12290;&#20170;&#22825;&#19981;&#29992;&#25026;&#20107;&#65292;&#36127;&#36131;&#24320;&#24515;&#23601;&#22909;&#65292;&#24778;&#21916;&#25105;&#24050;&#32463;&#34255;&#22312;&#27599;&#19968;&#27425;&#28857;&#20987;&#37324;&#12290;</p>
+      <div class="buttons"><button class="primary">&#24320;&#21551;&#20170;&#26085;&#38480;&#23450;</button><button class="secondary">&#20808;&#20599;&#30475;&#19968;&#23553;&#20449;</button></div>
+    </section>
+    <section class="stage">
+      <div class="pill p1"></div><div class="pill p2"></div>
+      <div class="card"><b>&#24515;&#24895;&#20415;&#31614;</b><span>&#20170;&#26202;&#24819;&#21507;&#20160;&#20040;&#65292;&#20132;&#32473;&#25105;&#23433;&#25490;&#12290;</span></div>
+      <div class="phone"><div class="screen"><span class="mini">Surprise unlocked</span><div class="mini-title">&#20320;&#20170;&#22825;<br>&#26368;&#22823;</div><div class="gacha"></div></div></div>
+      <div class="photo"><div></div><span>Our tiny film</span></div>
+    </section>
+    <section class="features">
+      <article class="feature"><div class="num">01</div><b>&#24778;&#21916;&#25197;&#34507;</b><p>&#28857;&#20987;&#38543;&#26426;&#25277;&#20986;&#32422;&#20250;&#12289;&#22902;&#33590;&#12289;&#20146;&#20146;&#21048;&#12290;</p></article>
+      <article class="feature"><div class="num">02</div><b>&#35760;&#24518;&#33014;&#29255;</b><p>&#29992;&#29031;&#29255;&#26102;&#38388;&#32447;&#22238;&#25918;&#20320;&#20204;&#30340;&#23567;&#30636;&#38388;&#12290;</p></article>
+      <article class="feature"><div class="num">03</div><b>&#24515;&#24895;&#28165;&#21333;</b><p>&#35753;&#22905;&#36873;&#25321;&#20170;&#22825;&#24819;&#20570;&#30340;&#20107;&#12290;</p></article>
+      <article class="feature"><div class="num">04</div><b>&#26202;&#23433;&#20449;&#31665;</b><p>&#21040;&#26202;&#19978;&#20877;&#35299;&#38145;&#19968;&#23553;&#38271;&#20449;&#12290;</p></article>
+    </section>
+  </main>
+
+  <!-- 扭蛋弹窗 -->
+  <div class="gacha-overlay" id="gachaOverlay">
+    <div class="gacha-modal">
+      <div class="gacha-machine" id="gachaMachine"><div class="capsule-slot"></div></div>
+      <div class="reward-amount" id="rewardAmount"><span class="r-icon">🧧</span><span class="r-num" id="rewardAmountNum"></span><span class="r-label">报销金</span></div>
+      <div class="reward-card" id="rewardCard">
+        <div class="reward-emoji" id="rewardEmoji"></div>
+        <div class="reward-name" id="rewardName"></div>
+        <div class="reward-desc" id="rewardDesc"></div>
+      </div>
+      <div class="gacha-actions">
+        <button class="btn-redraw" id="btnRedraw">🔄 再抽一次</button>
+        <button class="btn-close-gacha" id="btnCloseGacha">✕ 收下心意</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 记忆胶片弹窗 -->
+  <div class="film-overlay" id="filmOverlay">
+    <div class="film-container">
+      <div class="film-sprockets top" id="sprocketsTop"></div>
+      <div class="film-title-area"><h2>🎞️ 我们的记忆胶片</h2></div>
+      <div class="film-stage">
+        <button class="film-nav-btn" id="filmPrev">◂</button>
+        <div class="film-frame" id="filmFrame">
+          <div class="film-inner">
+            <div class="film-front">
+              <div class="photo-bg" id="filmBg"></div>
+              <span class="photo-icon" id="filmIcon"></span>
+              <span class="photo-date" id="filmDate"></span>
+            </div>
+            <div class="film-back">
+              <span class="memory-emoji" id="filmBackEmoji"></span>
+              <span class="memory-title" id="filmBackTitle"></span>
+              <span class="memory-date-back" id="filmBackDate"></span>
+              <span class="memory-text" id="filmTextCn"></span>
+              <div class="memory-divider"></div>
+              <span class="memory-text-en" id="filmTextEn"></span>
+            </div>
+          </div>
+        </div>
+        <button class="film-nav-btn" id="filmNext">▸</button>
+      </div>
+      <div class="film-dots" id="filmDots"></div>
+      <button class="btn-close-film" id="btnCloseFilm">✕ 收好回忆</button>
+      <div class="film-sprockets bottom" id="sprocketsBottom"></div>
+    </div>
+  </div>
+
+  <!-- 心愿清单弹窗 -->
+  <div class="wish-overlay" id="wishOverlay">
+    <div class="wish-modal">
+      <div class="wish-title">📝 今日心愿清单</div>
+      <div class="wish-subtitle">勾选今天想做的事，剩下的交给我安排</div>
+      <div class="wish-progress-wrap">
+        <div class="wish-progress-bar"><div class="wish-progress-fill" id="wishProgressFill" style="width:0%"></div></div>
+        <span class="wish-progress-num" id="wishProgressNum">0/12</span>
+      </div>
+      <div id="wishList"></div>
+      <div class="wish-done-msg" id="wishDoneMsg">✨ 收到！今天全部安排上～</div>
+      <div class="wish-actions">
+        <button class="btn-confirm-wish" id="btnConfirmWish">✅ 全部安排</button>
+        <button class="btn-close-wish" id="btnCloseWish">✕ 先想想</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 晚安信箱弹窗 -->
+  <div class="mail-overlay" id="mailOverlay">
+    <div class="mail-modal">
+      <!-- 未解锁状态 -->
+      <div class="mail-envelope" id="mailEnvelope">
+        <div class="mail-seal">💌</div>
+        <div class="mail-status" id="mailStatus">📮 今晚 22:00 解锁</div>
+        <div class="mail-hint">一封长信正在路上，到点才能打开哦</div>
+        <div class="countdown" id="countdown">
+          <span id="cdHours">00</span><b>:</b><span id="cdMinutes">00</span><b>:</b><span id="cdSeconds">00</span>
+        </div>
+      </div>
+      <!-- 已解锁信件 -->
+      <div class="mail-letter" id="mailLetter">
+        <div class="mail-letter-header">
+          <div class="to">💌 致我最爱的小朋友</div>
+          <div class="greeting">见字如面，展信舒颜</div>
+        </div>
+        <div class="mail-letter-body">
+          <p>halo，宝宝，我在这等你很久啦。</p>
+          <p>凌晨1:45分的时候我正在写这封信，我很想你。</p>
+          <p>今天是六一儿童节，我心里面一直装着一个大人oyp和一个小女孩oyp，她们是同一个人，但是今天我想给<span class="highlight">小女孩</span>过一个节日，我想奖励她的天真烂漫，阳光活力。</p>
+          <p>但是我们距离有一点点远，所以我就把这份祝福和礼物塞进了网页和美团。如果顺利的话你明天早上就能看到这个网页，但是蛋糕不一定会收下，所以，我为此准备了<span class="highlight">两套说辞</span>，嘿嘿。</p>
+          <p>halo，可爱的小女孩，戴大人给你买的小蛋糕好不好吃鸭，好吃的话以后经常给你买好不好，你夸一句大哥哥长得真帅，哥哥就给你买。你喜欢吃什么口味的鸭，今天的口味是否满意呢？</p>
+          <p>第二套：halo，宝宝你今天肯定是因为有迫不得已的理由所以吃不到我买的小蛋糕了，但是我想告诉你你买的那个蛋糕真好吃，即使你这次拒绝我的小蛋糕，下次你来我这我也一定会加倍用山隐家的蛋糕还给你！</p>
+          <p>好了宝宝估计再写下去网页塞不下了，嗟夫！<span class="highlight">页短情长</span>，所未尽者，尚有万千，汝可以模拟得之。</p>
+        </div>
+        <div class="mail-letter-sign">
+          相思遥寄，顿首！
+          <em>2026.06.01 · 凌晨</em>
+        </div>
+      </div>
+      <div class="mail-actions">
+        <button class="btn-preview" id="btnPreview">💌 先偷看一眼</button>
+        <button class="btn-close-mail" id="btnCloseMail">✕ 到点再来</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+(function(){
+  const rewards = [
+    {emoji:'🧋', name:'奶茶券', amount:'5元', desc:'今天可以兑换一杯任意口味的奶茶，加珍珠加椰果都随你！'},
+    {emoji:'💋', name:'亲亲券', desc:'随时随地，兑换一个甜甜的亲亲，不限次数，永久有效。'},
+    {emoji:'👑', name:'今晚你最大', desc:'今晚所有事情你说了算！我无条件服从安排。'},
+    {emoji:'📱', name:'一起刷抖音券', desc:'今天陪你看一小时抖音，不许快进，不许说不好笑。'},
+    {emoji:'💌', name:'专属情话', desc:'我会为你写一句独一无二的情话，手写给你，绝不敷衍。'},
+    {emoji:'🍰', name:'甜品券', amount:'8元', desc:'今天可以多吃一份甜品，热量算我的，开心算你的。'},
+    {emoji:'🤗', name:'拥抱券', desc:'随时随地兑换一个持续30秒的紧紧拥抱。'},
+    {emoji:'🎮', name:'游戏陪玩券', desc:'陪你打一晚上游戏，绝不还手，输了也不生气。'},
+    {emoji:'📺', name:'一起看电视券', desc:'今天陪你看任意节目，遥控器归你，广告时间负责倒水。'},
+    {emoji:'🎁', name:'心愿兑换券', amount:'15元', desc:'许一个今天能实现的小心愿，我负责让它成真。'}
+  ];
+
+  const overlay = document.getElementById('gachaOverlay');
+  const machine = document.getElementById('gachaMachine');
+  const rewardCard = document.getElementById('rewardCard');
+  const rewardAmount = document.getElementById('rewardAmount');
+  const rewardAmountNum = document.getElementById('rewardAmountNum');
+  const rewardEmoji = document.getElementById('rewardEmoji');
+  const rewardName = document.getElementById('rewardName');
+  const rewardDesc = document.getElementById('rewardDesc');
+  const btnRedraw = document.getElementById('btnRedraw');
+  const btnClose = document.getElementById('btnCloseGacha');
+
+  let isAnimating = false;
+  let lastRewardIdx = -1;
+
+  function pickReward(){
+    let idx;
+    do { idx = Math.floor(Math.random() * rewards.length); }
+    while (idx === lastRewardIdx && rewards.length > 1);
+    lastRewardIdx = idx;
+    return rewards[idx];
+  }
+
+  function spawnParticles(){
+    const emojis = ['✨','🌟','💖','🎀','💫','🪄','💝','🎉'];
+    const modalRect = document.querySelector('.gacha-modal').getBoundingClientRect();
+    const cx = modalRect.left + modalRect.width/2;
+    const cy = modalRect.top + 80;
+    for(let i=0;i<18;i++){
+      const p = document.createElement('span');
+      p.className = 'particle';
+      p.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      p.style.left = cx + 'px';
+      p.style.top = cy + 'px';
+      const angle = Math.random()*Math.PI*2;
+      const dist = 80 + Math.random()*140;
+      p.style.setProperty('--dx', Math.cos(angle)*dist + 'px');
+      p.style.setProperty('--dy', Math.sin(angle)*dist + 'px');
+      p.style.animationDuration = (.5 + Math.random()*.6) + 's';
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 800);
+    }
+  }
+
+  function startGacha(){
+    if(isAnimating) return;
+    isAnimating = true;
+
+    const reward = pickReward();
+
+    // Reset state
+    machine.classList.remove('opening');
+    rewardCard.classList.remove('revealed');
+    rewardAmount.classList.remove('show');
+    rewardEmoji.textContent = '?';
+    rewardName.textContent = '';
+    rewardDesc.textContent = '';
+
+    // Show overlay
+    overlay.classList.add('active');
+
+    // Phase 1: Shake the gacha machine
+    setTimeout(() => {
+      machine.classList.add('shaking');
+    }, 300);
+
+    // Phase 2: Burst open + particles
+    setTimeout(() => {
+      machine.classList.remove('shaking');
+      machine.classList.add('opening');
+      spawnParticles();
+    }, 1600);
+
+    // Phase 3: Reveal reward card
+    setTimeout(() => {
+      if(reward.amount){
+        rewardAmountNum.textContent = reward.amount;
+        rewardAmount.classList.add('show');
+      }
+      rewardEmoji.textContent = reward.emoji;
+      rewardName.textContent = reward.name;
+      rewardDesc.textContent = reward.desc;
+      rewardCard.classList.add('revealed');
+      isAnimating = false;
+    }, 2000);
+  }
+
+  function closeGacha(){
+    if(isAnimating) return;
+    overlay.classList.remove('active');
+    machine.classList.remove('shaking','opening');
+  }
+
+  // Button triggers
+  document.querySelector('.primary').addEventListener('click', startGacha);
+  document.querySelectorAll('.feature')[0].addEventListener('click', startGacha);
+
+  btnRedraw.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if(isAnimating) return;
+    machine.classList.remove('opening');
+    rewardCard.classList.remove('revealed');
+    startGacha();
+  });
+
+  btnClose.addEventListener('click', (e) => {
+    e.stopPropagation();
+    closeGacha();
+  });
+
+  overlay.addEventListener('click', (e) => {
+    if(e.target === overlay) closeGacha();
+  });
+
+  /* ===== 记忆胶片逻辑 ===== */
+  const memories = [
+    {date:'2025.03.26', title:'约定好一辈子', textCn:'拉勾上吊一百年不许变。说好了一辈子，少一天、一分钟、一秒都不算。', textEn:'Pinky promise, sealed for a lifetime. Not one day, one minute, or one second less.', icon:'🤝', gradient:'linear-gradient(135deg,#ff9abb,#ffe183)'},
+    {date:'2025.04.04', title:'第一次约会', textCn:'紧张得手心冒汗，但看到你笑的那一刻，所有不安都变成了甜。', textEn:'Palms sweaty with nerves, but the moment I saw you smile, all my anxiety turned sweet.', icon:'💕', gradient:'linear-gradient(135deg,#86dfc5,#91e6d0)'},
+    {date:'2025.04.19', title:'第一次拼图', textCn:'一块一块拼起来的，不只是那幅画，还有属于我们的默契和耐心。', textEn:'Piece by piece, we pieced together more than a picture — we built our chemistry and patience.', icon:'🧩', gradient:'linear-gradient(135deg,#2a193d,#875d82)'},
+    {date:'2025.05.18', title:'第一次教你骑共享电动车', textCn:'你紧张得不敢拧油门，我在旁边笑得不行，但手一直没离开过车把。', textEn:'You were too scared to twist the throttle. I couldn\'t stop laughing, but my hand never left the handlebar.', icon:'🛵', gradient:'linear-gradient(135deg,#91a6d0,#c8d8f0)'},
+    {date:'2025.07.05', title:'一起去常德', textCn:'不管去哪，只要和你一起，沿途的风都是甜的，路上的堵车都成了独处时光。', textEn:'No matter the destination, with you the wind tastes sweet and traffic jams become our private time.', icon:'🚗', gradient:'linear-gradient(135deg,#794269,#ff6f9e)'},
+    {date:'2025.08.26', title:'你的生日', textCn:'偷偷准备了半个月的惊喜。你开心的样子，是我见过最美的画面。', textEn:'I secretly planned this surprise for half a month. Your happy face is the most beautiful sight I\'ve ever seen.', icon:'🎂', gradient:'linear-gradient(135deg,#ff6f9e,#ffe0bd)'},
+    {date:'2025.08.29', title:'情人节', textCn:'不需要玫瑰和巧克力，只要你在身边，就是最好的情人节。', textEn:'No roses or chocolates needed. Having you by my side is the best Valentine\'s Day ever.', icon:'💌', gradient:'linear-gradient(135deg,#ff6f9e,#86dfc5)'},
+    {date:'2026.01.11', title:'一起去九寨沟', textCn:'山水再美，也美不过你眼里的星星。这趟旅行因为有你，每一帧都值得珍藏。', textEn:'Mountains and lakes are stunning, but not as stunning as the stars in your eyes. Every frame is worth keeping because of you.', icon:'🏔️', gradient:'linear-gradient(135deg,#ffd7e6,#ffe0bd)'},
+    {date:'今天', title:'此刻', textCn:'不是特别的纪念日，但每个和你在一起的平凡日子，都值得被记住。', textEn:'Not a special anniversary, but every ordinary day with you is worth remembering.', icon:'✨', gradient:'linear-gradient(135deg,#ffe183,#ff9abb)'}
+  ];
+
+  let currentFilmIdx = 0;
+  const filmOverlay = document.getElementById('filmOverlay');
+  const filmFrame = document.getElementById('filmFrame');
+  const filmBg = document.getElementById('filmBg');
+  const filmIcon = document.getElementById('filmIcon');
+  const filmDate = document.getElementById('filmDate');
+  const filmBackEmoji = document.getElementById('filmBackEmoji');
+  const filmBackTitle = document.getElementById('filmBackTitle');
+  const filmBackDate = document.getElementById('filmBackDate');
+  const filmTextCn = document.getElementById('filmTextCn');
+  const filmTextEn = document.getElementById('filmTextEn');
+  const filmDots = document.getElementById('filmDots');
+  const sprocketsTop = document.getElementById('sprocketsTop');
+  const sprocketsBottom = document.getElementById('sprocketsBottom');
+
+  // 生成齿孔
+  function buildSprockets(){
+    const count = 52;
+    [sprocketsTop, sprocketsBottom].forEach(el => {
+      el.innerHTML = Array.from({length: count}, () => '<span></span>').join('');
+    });
+  }
+  buildSprockets();
+
+  // 生成指示点
+  function buildDots(){
+    filmDots.innerHTML = '';
+    memories.forEach((_, i) => {
+      const dot = document.createElement('span');
+      if(i === 0) dot.classList.add('active');
+      dot.addEventListener('click', () => goToFilm(i));
+      filmDots.appendChild(dot);
+    });
+  }
+  buildDots();
+
+  function updateDots(){
+    const dots = filmDots.querySelectorAll('span');
+    dots.forEach((d, i) => d.classList.toggle('active', i === currentFilmIdx));
+  }
+
+  function renderFilm(idx){
+    const m = memories[idx];
+    filmFrame.classList.add('fading');
+    setTimeout(() => {
+      filmBg.style.background = m.gradient;
+      filmIcon.textContent = m.icon;
+      filmDate.textContent = m.date;
+      filmBackEmoji.textContent = m.icon;
+      filmBackTitle.textContent = m.title;
+      filmBackDate.textContent = m.date;
+      filmTextCn.textContent = m.textCn;
+      filmTextEn.textContent = m.textEn;
+      filmFrame.classList.remove('flipped');
+      filmFrame.classList.remove('fading');
+      updateDots();
+    }, 200);
+  }
+
+  function goToFilm(idx){
+    if(idx < 0 || idx >= memories.length || idx === currentFilmIdx) return;
+    currentFilmIdx = idx;
+    renderFilm(idx);
+  }
+
+  // 初始化第一张
+  renderFilm(0);
+
+  document.getElementById('filmPrev').addEventListener('click', () => {
+    goToFilm((currentFilmIdx - 1 + memories.length) % memories.length);
+  });
+  document.getElementById('filmNext').addEventListener('click', () => {
+    goToFilm((currentFilmIdx + 1) % memories.length);
+  });
+
+  // 点击翻转
+  filmFrame.addEventListener('click', () => {
+    filmFrame.classList.toggle('flipped');
+  });
+
+  // 打开/关闭
+  function openFilm(){
+    currentFilmIdx = 0;
+    filmOverlay.classList.add('active');
+    filmFrame.classList.remove('flipped');
+    renderFilm(0);
+  }
+  function closeFilm(){
+    filmOverlay.classList.remove('active');
+  }
+
+  // 触发器: 记忆胶片 feature 卡片 + stage 里的 photo 元素
+  document.querySelectorAll('.feature')[1].addEventListener('click', openFilm);
+  document.querySelector('.photo').addEventListener('click', openFilm);
+  document.getElementById('btnCloseFilm').addEventListener('click', closeFilm);
+  filmOverlay.addEventListener('click', (e) => {
+    if(e.target === filmOverlay) closeFilm();
+  });
+
+  /* ===== 心愿清单逻辑 ===== */
+  const wishItems = [
+    {icon:'🍲', text:'吃火锅'},
+    {icon:'🧋', text:'喝奶茶'},
+    {icon:'🚶‍♀️', text:'一起散步'},
+    {icon:'🎬', text:'看电影'},
+    {icon:'🎮', text:'打游戏'},
+    {icon:'🍰', text:'吃甜品'},
+    {icon:'📱', text:'一起刷抖音'},
+    {icon:'🛍️', text:'逛超市'},
+    {icon:'🎵', text:'听音乐'},
+    {icon:'🌸', text:'去公园'},
+    {icon:'📸', text:'拍合照'},
+    {icon:'🍜', text:'吃路边摊'}
+  ];
+
+  const wishOverlay = document.getElementById('wishOverlay');
+  const wishList = document.getElementById('wishList');
+  const wishProgressFill = document.getElementById('wishProgressFill');
+  const wishProgressNum = document.getElementById('wishProgressNum');
+  const wishDoneMsg = document.getElementById('wishDoneMsg');
+
+  function updateWishProgress(){
+    const checked = wishList.querySelectorAll('.wish-item.checked').length;
+    const total = wishItems.length;
+    const pct = Math.round((checked / total) * 100);
+    wishProgressFill.style.width = pct + '%';
+    wishProgressNum.textContent = checked + '/' + total;
+    if(checked > 0 && checked === total){
+      wishDoneMsg.classList.add('show');
+    } else {
+      wishDoneMsg.classList.remove('show');
+    }
+  }
+
+  function buildWishList(){
+    wishList.innerHTML = '';
+    wishItems.forEach(item => {
+      const row = document.createElement('div');
+      row.className = 'wish-item';
+      row.innerHTML = `
+        <div class="wish-check">✓</div>
+        <span class="wish-icon">${item.icon}</span>
+        <span class="wish-text">${item.text}</span>`;
+      row.addEventListener('click', () => {
+        row.classList.toggle('checked');
+        updateWishProgress();
+      });
+      wishList.appendChild(row);
+    });
+    updateWishProgress();
+  }
+  buildWishList();
+
+  function openWish(){
+    wishOverlay.classList.add('active');
+    wishDoneMsg.classList.remove('show');
+    wishList.querySelectorAll('.wish-item.checked').forEach(r => r.classList.remove('checked'));
+    updateWishProgress();
+  }
+  function closeWish(){
+    wishOverlay.classList.remove('active');
+  }
+
+  // 触发器: 心愿清单 feature 卡片 (index 2)
+  document.querySelectorAll('.feature')[2].addEventListener('click', openWish);
+
+  document.getElementById('btnConfirmWish').addEventListener('click', () => {
+    const checked = wishList.querySelectorAll('.wish-item.checked');
+    if(checked.length === 0){
+      wishDoneMsg.textContent = '😅 至少选一项嘛，今天你最大！';
+      wishDoneMsg.classList.add('show');
+      return;
+    }
+    const list = Array.from(checked).map(r => r.querySelector('.wish-text').textContent).join('、');
+    wishDoneMsg.textContent = '✨ 收到！' + list + '，今天全部安排上～';
+    wishDoneMsg.classList.add('show');
+  });
+
+  document.getElementById('btnCloseWish').addEventListener('click', closeWish);
+  wishOverlay.addEventListener('click', (e) => {
+    if(e.target === wishOverlay) closeWish();
+  });
+
+  /* ===== 晚安信箱逻辑 ===== */
+  const mailOverlay = document.getElementById('mailOverlay');
+  const mailEnvelope = document.getElementById('mailEnvelope');
+  const mailStatus = document.getElementById('mailStatus');
+  const mailLetter = document.getElementById('mailLetter');
+  const cdHours = document.getElementById('cdHours');
+  const cdMinutes = document.getElementById('cdMinutes');
+  const cdSeconds = document.getElementById('cdSeconds');
+  const countdown = document.getElementById('countdown');
+  const btnPreview = document.getElementById('btnPreview');
+
+  const UNLOCK_HOUR = 22;
+  const UNLOCK_MINUTE = 0;
+  let countdownTimer = null;
+
+  function getUnlockTime(){
+    const now = new Date();
+    const unlock = new Date(now);
+    unlock.setHours(UNLOCK_HOUR, UNLOCK_MINUTE, 0, 0);
+    // 如果已经过了今天的解锁时间，目标就是明天（实际显示已解锁）
+    return unlock;
+  }
+
+  function isUnlocked(){
+    const now = new Date();
+    return now.getHours() >= UNLOCK_HOUR && now.getMinutes() >= UNLOCK_MINUTE;
+  }
+
+  function pad(n){ return String(n).padStart(2, '0'); }
+
+  function updateCountdown(){
+    const now = new Date();
+    const unlock = getUnlockTime();
+    let diff = unlock - now;
+
+    if(diff <= 0){
+      // 已解锁
+      cdHours.textContent = '00';
+      cdMinutes.textContent = '00';
+      cdSeconds.textContent = '00';
+      countdown.style.display = 'none';
+      mailStatus.textContent = '🔓 信箱已解锁！';
+      mailStatus.classList.add('unlocked');
+      btnPreview.textContent = '💌 打开今晚的信';
+      btnPreview.onclick = revealLetter;
+      clearInterval(countdownTimer);
+      countdownTimer = null;
+      return;
+    }
+
+    const h = Math.floor(diff / (1000 * 60 * 60));
+    const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+    cdHours.textContent = pad(h);
+    cdMinutes.textContent = pad(m);
+    cdSeconds.textContent = pad(s);
+  }
+
+  function revealLetter(){
+    mailEnvelope.classList.add('hidden');
+    mailLetter.classList.add('revealed');
+    btnPreview.textContent = '💝 已阅';
+    btnPreview.onclick = null;
+    btnPreview.style.opacity = '0.5';
+    btnPreview.style.pointerEvents = 'none';
+  }
+
+  function openMail(){
+    mailOverlay.classList.add('active');
+    // 重置状态
+    mailEnvelope.classList.remove('hidden');
+    mailLetter.classList.remove('revealed');
+    btnPreview.style.opacity = '1';
+    btnPreview.style.pointerEvents = 'auto';
+
+    if(isUnlocked()){
+      mailStatus.textContent = '🔓 信箱已解锁！';
+      mailStatus.classList.add('unlocked');
+      countdown.style.display = 'none';
+      btnPreview.textContent = '💌 打开今晚的信';
+      btnPreview.onclick = revealLetter;
+      if(countdownTimer){ clearInterval(countdownTimer); countdownTimer = null; }
+    } else {
+      mailStatus.textContent = '📮 今晚 22:00 解锁';
+      mailStatus.classList.remove('unlocked');
+      countdown.style.display = 'flex';
+      btnPreview.textContent = '👀 先偷看一眼';
+      btnPreview.onclick = function(){
+        mailStatus.textContent = '🤫 还没到时间哦';
+        mailStatus.classList.remove('unlocked');
+        updateCountdown();
+        // 闪烁提示
+        countdown.style.animation = 'none';
+        countdown.offsetHeight;
+        countdown.style.animation = '';
+      };
+      updateCountdown();
+      if(countdownTimer) clearInterval(countdownTimer);
+      countdownTimer = setInterval(updateCountdown, 1000);
+    }
+  }
+
+  function closeMail(){
+    mailOverlay.classList.remove('active');
+    if(countdownTimer){ clearInterval(countdownTimer); countdownTimer = null; }
+  }
+
+  // 触发器: 晚安信箱 feature 卡片 (index 3) + 先偷看一封信按钮
+  document.querySelectorAll('.feature')[3].addEventListener('click', openMail);
+  document.querySelector('.secondary').addEventListener('click', openMail);
+
+  document.getElementById('btnCloseMail').addEventListener('click', closeMail);
+  mailOverlay.addEventListener('click', (e) => {
+    if(e.target === mailOverlay) closeMail();
+  });
+
+  /* ===== 隐藏彩蛋逻辑 ===== */
+  const eggMessages = [
+    '今天你不用懂事，我来负责安排 ✨',
+    '发现了隐藏彩蛋！奖励你一个亲亲 💋',
+    '嘘——这是只有你知道的秘密通道 🌟',
+    '在我这里，你可以永远做小朋友 💝',
+    '六一快乐，我的小公主 👑',
+    '又被你发现了！今天好运+100 🍀',
+    '你是全世界最可爱的小朋友 🎀'
+  ];
+
+  const eggTargets = [
+    {sel:'h1', label:'标题'},
+    {sel:'.mark', label:'logo'},
+    {sel:'.phone', label:'手机屏幕'},
+    {sel:'.gacha', label:'扭蛋机'},
+    {sel:'.photo', label:'照片'}
+  ];
+
+  const clickTracker = {};
+  let eggIdx = 0;
+
+  eggTargets.forEach(t => {
+    clickTracker[t.sel] = {count:0, lastTime:0};
+  });
+
+  function spawnEggSparks(x, y){
+    const colors = ['#ffe183','#ff6f9e','#86dfc5','#ff9abb','#91e6d0','#ffe0bd'];
+    for(let i=0;i<14;i++){
+      const s = document.createElement('div');
+      s.className = 'egg-spark';
+      s.style.left = x + 'px';
+      s.style.top = y + 'px';
+      s.style.background = colors[Math.floor(Math.random()*colors.length)];
+      s.style.boxShadow = '0 0 8px ' + s.style.background;
+      const angle = Math.random()*Math.PI*2;
+      const dist = 30 + Math.random()*60;
+      s.style.setProperty('--sx', Math.cos(angle)*dist + 'px');
+      s.style.setProperty('--sy', Math.sin(angle)*dist + 'px');
+      s.style.animationDuration = (.5 + Math.random()*.7) + 's';
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 1000);
+    }
+  }
+
+  function showEggToast(x, y){
+    const msg = eggMessages[eggIdx % eggMessages.length];
+    eggIdx++;
+
+    const toast = document.createElement('div');
+    toast.className = 'egg-toast';
+    toast.textContent = msg;
+    toast.style.left = x + 'px';
+    toast.style.top = y + 'px';
+    // 居中偏移
+    toast.style.transform = 'translate(-50%, -50%)';
+    document.body.appendChild(toast);
+    spawnEggSparks(x, y);
+    setTimeout(() => toast.remove(), 3000);
+  }
+
+  eggTargets.forEach(t => {
+    const els = document.querySelectorAll(t.sel);
+    els.forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const now = Date.now();
+        const track = clickTracker[t.sel];
+        if(now - track.lastTime > 1800){
+          track.count = 0;
+        }
+        track.count++;
+        track.lastTime = now;
+        if(track.count >= 3){
+          track.count = 0;
+          showEggToast(e.clientX, e.clientY);
+        }
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
